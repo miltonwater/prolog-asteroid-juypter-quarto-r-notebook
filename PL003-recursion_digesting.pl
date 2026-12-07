@@ -1,6 +1,6 @@
 /**
 author: miltonwater
-run: swipl -q -f PL003-recursion_digesting.pl
+run: c
 date: 20261108
 client: CSC301 (Fall2026)
 subject: Fundamentals of Program Languages

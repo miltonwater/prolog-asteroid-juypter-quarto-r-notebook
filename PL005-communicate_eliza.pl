@@ -75,11 +75,9 @@ prompt_user:-
 
 % the translation procedure
 translate([],[]).
-translate(EnglishSaying,GermanSaying):-
-    [Word|Remaining]=EnglishSaying,
+translate([Word|Remaining],[GermanWord|GermanRemaining]):-
     lookup(Word,GermanWord),
-    translate(Remaining,GermanRemaining),
-    GermanSaying=[GermanWord|GermanRemaining].
+    translate(Remaining,GermanRemaining).
 
 
 
