@@ -25,43 +25,14 @@ face --&gt; body.
 */
 
 /** <examples>
-?-is_digesting(stork,mosquito).
-myeval(plus(const(1), times(const(2), const(3))), X). 
-X=7.
-*/
-
-% plus(A,B) :- A + B.
-% times(A,B) :- A * B.
-% const(C) :- C.
-
-myeval(plus(X,Y),Value) :-
-myeval(X,XValue),
-myeval(Y,YValue),
-Value is XValue + YValue.
-
-myeval(times(X,Y),Value) :-
-myeval(X,XValue),
-myeval(Y,YValue),
-Value is XValue * YValue.
-
-myeval(const(X),Value) :- Value is X.
-
-myeval(quotient(X,Y),Accumalator,Value) :-
-myeval(X,Accumalator,XValue),
-myeval(Y,Accumalator,YValue),
-Value is XValue / YValue.
-myeval(difference(X,Y),Accumalator,Value) :-
-myeval(X,Accumalator,XValue),
-myeval(Y,Accumalator,YValue),
-Value is XValue - YValu
-
+?- swipl -q -f PL014_two_prime.pl
 myeval(
     let(x,
         const(9),
         let(y,
             const(3),
-            difference(
-                quotient(
+            sub(
+                div(
                     var(x),
                     var(y)
                 ),
@@ -72,3 +43,41 @@ myeval(
     []
   , Value
 ).
+*/
+
+
+lookup(Var, [bind(Var, Value)| _ ], Value).
+lookup(Var, [ _ |Rest], Value) :-
+    lookup(Var, Rest, Value).
+
+myeval(const(X), _, Value) :-
+    Value is X.
+
+myeval(var(Name), Scope, Value) :-
+    lookup(Name, Scope, Value).
+
+myeval(let(Name, Exp1, Exp2), Scope, Value) :-
+    myeval(Exp1, Scope, XValue),
+    myeval(Exp2, [bind(Name, XValue) | Scope], Value).
+
+myeval(plus(X, Y), Scope, Value) :-
+    myeval(X, Scope, XValue),
+    myeval(Y, Scope, YValue),
+    Value is XValue + YValue.
+
+myeval(times(X, Y), Scope, Value) :-
+    myeval(X, Scope, XValue),
+    myeval(Y, Scope, YValue),
+    Value is XValue * YValue.
+
+% quotient
+myeval(div(X, Y), Scope, Value) :-
+    myeval(X, Scope, XValue),
+    myeval(Y, Scope, YValue),
+    Value is XValue / YValue.
+% difference
+myeval(sub(X, Y), Scope, Value) :-
+    myeval(X, Scope, XValue),
+    myeval(Y, Scope, YValue),
+    Value is XValue - YValue.
+
